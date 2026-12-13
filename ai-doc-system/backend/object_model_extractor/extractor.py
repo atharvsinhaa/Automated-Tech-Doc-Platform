@@ -665,11 +665,53 @@ class ObjectModelExtractor:
                         description=f"Execution flow through {frm} to {to}"
                     ))
 
+        # Source 3: declared API endpoints (works even without a knowledge graph)
+        if not flows:
+            flows = self._api_endpoint_flows(ir)
+
         # Source 4: library method flows (no stub filter)
         if not flows:
             flows = self._library_method_flows(ir, kg)
 
         return flows[:6]
+
+    def _api_endpoint_flows(self, ir) -> List[LLDSequenceFlow]:
+        """Build request/response flows from the API endpoints in the IR."""
+        import os
+        flows = []
+        data_stores = getattr(ir, 'data_stores', []) or []
+        for ep in (getattr(ir, 'api_endpoints', []) or [])[:6]:
+            method = (ep.method or "GET").upper()
+            route = f"{method} {ep.path}"
+            fn = ep.handler_function if ep.handler_function not in (None, "", "inline", "<lambda>", "anonymous") else None
+            file_stem = os.path.splitext(os.path.basename(ep.handler_file))[0] if ep.handler_file else None
+            handler = ep.service or fn or file_stem or "API Handler"
+            # Prefer a data store this handler is known to access; fall back to the first one.
+            related = [ds.name for ds in data_stores
+                       if any(handler.lower() in (a or "").lower() or (a or "").lower() in handler.lower()
+                              for a in (ds.accessed_by or []))]
+            stores = related or [ds.name for ds in data_stores]
+            steps = [
+                f"Client → {handler}: {route}",
+                f"{handler}: Validate request"
+                + (f" ({ep.request_model})" if ep.request_model else ""),
+            ]
+            if stores:
+                verb = "read" if method == "GET" else "write"
+                steps.append(f"{handler} → {stores[0]}: {verb}")
+                steps.append(f"{stores[0]} → {handler}: result")
+            else:
+                steps.append(f"{handler}: Execute business logic"
+                             + (f" in {ep.handler_function}" if ep.handler_function else ""))
+            steps.append(f"{handler} → Client: return response"
+                         + (f" ({ep.response_model})" if ep.response_model else ""))
+            flows.append(LLDSequenceFlow(
+                name=route,
+                trigger=f"HTTP {method}",
+                steps=steps,
+                description=ep.description or f"Request flow for {route}",
+            ))
+        return flows
 
 
 

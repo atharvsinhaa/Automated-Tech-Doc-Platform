@@ -17,7 +17,7 @@ from backend.architecture_extractor.models import ArchitectureBlueprint
 from backend.architecture_extractor.extractor import ArchitectureExtractor
 from backend.diagram_generator.hld_mermaid_generator import HLDMermaidGenerator
 
-def test_capabilities(name, components, relationships):
+def run_capabilities(name, components, relationships):
     """
     Helper function to test capability extraction for a specific mock repository.
     
@@ -66,7 +66,7 @@ def main():
     ensuring no hallucination or cross-contamination occurs.
     """
     # 1. AI Doc Scenario: Tests capability extraction for a documentation system
-    ai_exec, ai_data = test_capabilities("AI Documentation", [
+    ai_exec, ai_data = run_capabilities("AI Documentation", [
         IRComponent("repo_parser", None, "parses repository files"),
         IRComponent("knowledge_graph_builder", None, "constructs knowledge graph"),
         IRComponent("doc_generator", None, "generates documentation files")
@@ -76,7 +76,7 @@ def main():
     ])
     
     # 2. E-Commerce Scenario: Tests capability extraction for a retail system
-    ec_exec, ec_data = test_capabilities("E-Commerce", [
+    ec_exec, ec_data = run_capabilities("E-Commerce", [
         IRComponent("customer_onboarding_service", None, "registers new users"),
         IRComponent("order_processing_engine", None, "processes incoming orders"),
         IRComponent("payment_gateway", None, "handles transactions")
@@ -86,7 +86,7 @@ def main():
     ])
     
     # 3. Banking Scenario: Tests capability extraction for a financial system
-    bk_exec, bk_data = test_capabilities("Banking", [
+    bk_exec, bk_data = run_capabilities("Banking", [
         IRComponent("account_manager", None, "manages bank accounts"),
         IRComponent("transaction_processor", None, "executes wire transfers"),
         IRComponent("fraud_detector", None, "analyzes transactions for fraud")
@@ -96,7 +96,7 @@ def main():
     ])
     
     # 4. ETL Pipeline Scenario: Tests capability extraction for a data processing system
-    etl_exec, etl_data = test_capabilities("ETL Pipeline", [
+    etl_exec, etl_data = run_capabilities("ETL Pipeline", [
         IRComponent("data_extractor", None, "extracts rows from source"),
         IRComponent("schema_transformer", None, "transforms column schemas"),
         IRComponent("warehouse_loader", None, "loads data to redshift")

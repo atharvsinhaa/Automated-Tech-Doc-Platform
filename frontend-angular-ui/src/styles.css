@@ -1,0 +1,882 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    font-family: Inter, sans-serif;
+    transition: all 0.3s ease;
+  }
+  
+  /* =========================
+     DARK THEME
+  ========================= */
+  
+  body {
+    background: linear-gradient(
+      135deg,
+      #020617,
+      #030b1d,
+      #000814
+    );
+  
+    color: #ffffff;
+  }
+  
+  /* =========================
+     LIGHT THEME
+  ========================= */
+  
+  body.light-theme {
+    background: #f4f6fb;
+    color: #111827;
+  }
+  
+  /* =========================
+     MAIN LAYOUT
+  ========================= */
+  
+  .main-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  /* =========================
+     SIDEBAR
+  ========================= */
+  
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+  
+    background: rgba(5, 10, 25, 0.95);
+  
+    border-right: 1px solid rgba(255, 0, 80, 0.15);
+  
+    padding: 30px 20px;
+  
+    position: fixed;
+    left: 0;
+    top: 0;
+  }
+  
+  body.light-theme .sidebar {
+    background: white;
+    border-right: 1px solid #e5e7eb;
+  }
+  
+  .sidebar-logo h2 {
+    color: white;
+    margin-bottom: 8px;
+  }
+  
+  .sidebar-logo p {
+    color: #94a3b8;
+    margin-bottom: 40px;
+  }
+  
+  body.light-theme .sidebar-logo h2 {
+    color: #111827;
+  }
+  
+  body.light-theme .sidebar-logo p {
+    color: #6b7280;
+  }
+  
+  /* =========================
+     SIDEBAR LINKS
+  ========================= */
+  
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .sidebar nav a {
+    color: #cbd5e1;
+  
+    text-decoration: none;
+  
+    padding: 14px 16px;
+  
+    border-radius: 12px;
+  
+    transition: all 0.3s ease;
+  }
+  
+  .sidebar nav a:hover {
+    border: 1px solid #ff2b63;
+  
+    box-shadow:
+      0 0 8px #ff2b63,
+      0 0 18px rgba(255, 43, 99, 0.4);
+  
+    transform: translateX(3px);
+  }
+  
+  body.light-theme .sidebar nav a {
+    color: #374151;
+  }
+  
+  /* =========================
+     CONTENT AREA
+  ========================= */
+  
+  .content-layout {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+  
+  /* =========================
+     NAVBAR
+  ========================= */
+  
+  .navbar {
+    height: 90px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    padding: 0 30px;
+  
+    border-bottom: 1px solid rgba(255, 0, 80, 0.12);
+  
+    background: rgba(2, 6, 23, 0.95);
+  }
+  
+  body.light-theme .navbar {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .logo-circle {
+    width: 52px;
+    height: 52px;
+  
+    border-radius: 50%;
+  
+    background: linear-gradient(
+      135deg,
+      #ff1e56,
+      #ff5f6d
+    );
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    color: white;
+    font-weight: bold;
+  }
+  
+  .logo-section h2 {
+    color: white;
+  }
+  
+  .logo-section p {
+    color: #94a3b8;
+  }
+  
+  body.light-theme .logo-section h2 {
+    color: #111827;
+  }
+  
+  body.light-theme .logo-section p {
+    color: #6b7280;
+  }
+  
+  /* =========================
+     THEME BUTTON
+  ========================= */
+  
+  .theme-toggle {
+    padding: 12px 22px;
+  
+    border-radius: 12px;
+  
+    border: 1px solid rgba(255, 43, 99, 0.4);
+  
+    background: transparent;
+  
+    color: inherit;
+  
+    cursor: pointer;
+  
+    transition: all 0.3s ease;
+  }
+  
+  .theme-toggle:hover {
+    box-shadow:
+      0 0 10px #ff2b63,
+      0 0 24px rgba(255, 43, 99, 0.4);
+  }
+  
+  /* =========================
+     PAGE CONTAINER
+  ========================= */
+  
+  .page-container {
+    padding: 30px;
+  }
+  
+  /* =========================
+     CARDS
+  ========================= */
+  
+  .stat-card,
+  .action-card,
+  .pipeline-card,
+  .document-card {
+    background: rgba(10, 18, 40, 0.95);
+  
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  
+    border-radius: 20px;
+  
+    transition: all 0.3s ease;
+  }
+  
+  body.light-theme .stat-card,
+  body.light-theme .action-card,
+  body.light-theme .pipeline-card,
+  body.light-theme .document-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+  }
+  
+  /* =========================
+     CARD HOVER
+  ========================= */
+  
+  .stat-card:hover,
+  .action-card:hover,
+  .pipeline-card:hover,
+  .document-card:hover {
+    border-color: #ff2b63;
+  
+    box-shadow:
+      0 0 10px rgba(255, 43, 99, 0.6),
+      0 0 22px rgba(255, 43, 99, 0.25);
+  
+    transform: translateY(-4px);
+  }
+  
+  /* =========================
+     TEXT COLORS
+  ========================= */
+  
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+  }
+  
+  p,
+  span,
+  small {
+    color: inherit;
+  }
+  
+  /* =========================
+     INPUTS
+  ========================= */
+  
+  input,
+  textarea,
+  select {
+    background: rgba(15, 23, 42, 0.95);
+  
+    border: 1px solid rgba(255,255,255,0.08);
+  
+    color: white;
+  
+    border-radius: 14px;
+  
+    padding: 14px;
+  }
+  
+  body.light-theme input,
+  body.light-theme textarea,
+  body.light-theme select {
+    background: white;
+    color: #111827;
+    border: 1px solid #d1d5db;
+  }
+  
+  /* =========================
+     BUTTONS
+  ========================= */
+  
+  button {
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  button:hover {
+    box-shadow:
+      0 0 10px #ff2b63,
+      0 0 20px rgba(255,43,99,0.4);
+  }
+
+/* =========================
+   FINAL LIGHT THEME FIX
+========================= */
+
+body.light-theme .content-layout,
+body.light-theme .page-container {
+  background: #f4f6fb;
+}
+
+body.light-theme .hero-section {
+  background: transparent;
+}
+
+body.light-theme .hero-section h1,
+body.light-theme .hero-section h2,
+body.light-theme .hero-section h3 {
+  color: #111827 !important;
+}
+
+body.light-theme .hero-section p,
+body.light-theme .hero-section span {
+  color: #4b5563 !important;
+}
+
+body.light-theme .stat-card h2,
+body.light-theme .stat-card h3,
+body.light-theme .action-card h2,
+body.light-theme .action-card h3,
+body.light-theme .pipeline-card h2,
+body.light-theme .pipeline-card h3,
+body.light-theme .document-card h2,
+body.light-theme .document-card h3 {
+  color: #111827 !important;
+}
+
+body.light-theme .stat-card p,
+body.light-theme .action-card p,
+body.light-theme .pipeline-card p,
+body.light-theme .document-card p {
+  color: #6b7280 !important;
+}
+
+body.light-theme .search-bar,
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+  background: white !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+body.light-theme .search-bar::placeholder,
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+body.light-theme .theme-toggle {
+  color: #111827;
+  background: white;
+}
+
+body.light-theme .navbar {
+  background: white;
+}
+
+body.light-theme .sidebar {
+  background: #ffffff;
+}
+
+body.light-theme .main-layout {
+  background: #f4f6fb;
+}
+/* =========================
+   FINAL TEXT VISIBILITY FIX
+========================= */
+
+/* LIGHT THEME TEXT */
+
+body.light-theme,
+body.light-theme p,
+body.light-theme span,
+body.light-theme small,
+body.light-theme label,
+body.light-theme li,
+body.light-theme a {
+  color: #374151 !important;
+}
+
+/* HEADINGS */
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4,
+body.light-theme h5,
+body.light-theme h6 {
+  color: #111827 !important;
+}
+
+/* SIDEBAR LINKS */
+
+body.light-theme .sidebar nav a {
+  color: #374151 !important;
+  font-weight: 500;
+}
+
+/* SIDEBAR HOVER */
+
+body.light-theme .sidebar nav a:hover {
+  color: #ff1e56 !important;
+
+  background: rgba(255, 30, 86, 0.08);
+
+  border: 1px solid #ff1e56;
+
+  box-shadow:
+    0 0 8px rgba(255, 30, 86, 0.4),
+    0 0 18px rgba(255, 30, 86, 0.2);
+}
+
+/* ACTIVE SIDEBAR ITEM */
+
+body.light-theme .sidebar nav a.active {
+  background: #ff1e56;
+  color: white !important;
+}
+
+/* CARDS */
+
+body.light-theme .stat-card,
+body.light-theme .action-card,
+body.light-theme .pipeline-card,
+body.light-theme .document-card {
+  color: #111827 !important;
+}
+
+/* CARD TEXT */
+
+body.light-theme .stat-card p,
+body.light-theme .action-card p,
+body.light-theme .pipeline-card p,
+body.light-theme .document-card p {
+  color: #6b7280 !important;
+}
+
+/* SEARCH INPUT */
+
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+  color: #111827 !important;
+}
+
+/* PLACEHOLDER */
+
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* THEME BUTTON */
+
+body.light-theme .theme-toggle {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+/* BUTTON HOVER */
+
+body.light-theme button:hover {
+  color: #ff1e56 !important;
+}
+
+/* LOGO TEXT */
+
+body.light-theme .logo-section h2,
+body.light-theme .sidebar-logo h2 {
+  color: #111827 !important;
+}
+
+body.light-theme .logo-section p,
+body.light-theme .sidebar-logo p {
+  color: #6b7280 !important;
+}
+/* =========================
+   GLOBAL PAGE CONSISTENCY
+========================= */
+
+.page-container {
+    min-height: 100vh;
+    padding: 30px;
+  }
+  
+  body.light-theme .page-container {
+    background: #f4f6fb;
+  }
+  
+  body:not(.light-theme) .page-container {
+    background:
+      radial-gradient(circle at top left,
+      rgba(255,0,80,0.08),
+      transparent 30%),
+      linear-gradient(
+        135deg,
+        #020617,
+        #030b1d,
+        #000814
+      );
+  }
+/* =========================================
+   FINAL LIGHT MODE FIX
+========================================= */
+
+body.light-theme {
+
+    background: #eef2f7 !important;
+  
+    color: #111827 !important;
+  }
+  
+  /* PAGE BACKGROUND */
+  
+  body.light-theme .page-container {
+    background: #eef2f7 !important;
+  }
+  
+  /* REPOSITORY PAGE */
+  
+  body.light-theme .repositories-page {
+    background: transparent !important;
+  }
+  
+  /* ALL CARDS */
+  
+  body.light-theme .upload-card,
+  body.light-theme .code-editor-card,
+  body.light-theme .pipeline-card,
+  body.light-theme .document-card,
+  body.light-theme .stat-card,
+  body.light-theme .action-card {
+  
+    background: white !important;
+  
+    border: 1px solid #dbe2ea !important;
+  
+    color: #111827 !important;
+  
+    box-shadow:
+      0 4px 20px rgba(15,23,42,0.06);
+  }
+  
+  /* TITLES */
+  
+  body.light-theme h1,
+  body.light-theme h2,
+  body.light-theme h3,
+  body.light-theme h4,
+  body.light-theme h5,
+  body.light-theme h6 {
+  
+    color: #111827 !important;
+  }
+  
+  /* TEXT */
+  
+  body.light-theme p,
+  body.light-theme span,
+  body.light-theme label,
+  body.light-theme a {
+  
+    color: #475569 !important;
+  }
+  
+  /* SIDEBAR */
+  
+  body.light-theme .sidebar {
+  
+    background: white !important;
+  
+    border-right: 1px solid #e5e7eb !important;
+  }
+  
+  body.light-theme .sidebar a {
+  
+    color: #334155 !important;
+  }
+  
+  body.light-theme .sidebar a:hover {
+  
+    color: #ff2b63 !important;
+  
+    background: rgba(255,43,99,0.08) !important;
+  }
+  
+  /* NAVBAR */
+  
+  body.light-theme .navbar {
+  
+    background: white !important;
+  
+    border-bottom: 1px solid #e5e7eb !important;
+  }
+  
+  /* INPUTS */
+  
+  body.light-theme input,
+  body.light-theme textarea,
+  body.light-theme select {
+  
+    background: #f8fafc !important;
+  
+    color: #111827 !important;
+  
+    border: 1px solid #cbd5e1 !important;
+  }
+  
+  /* PLACEHOLDERS */
+  
+  body.light-theme input::placeholder,
+  body.light-theme textarea::placeholder {
+  
+    color: #64748b !important;
+  }
+  
+  /* HERO TEXT */
+  
+  body.light-theme .repositories-hero p,
+  body.light-theme .hero-section p {
+  
+    color: #475569 !important;
+  }
+  
+  /* BUTTON */
+  
+  body.light-theme .generate-btn {
+  
+    color: white !important;
+  }
+  
+  /* HOVER GLOW */
+  
+  .upload-card:hover,
+  .code-editor-card:hover,
+  .pipeline-card:hover,
+  .document-card:hover,
+  .stat-card:hover,
+  .action-card:hover {
+  
+    border-color: #ff2b63 !important;
+  
+    box-shadow:
+      0 0 12px rgba(255,43,99,0.5),
+      0 0 28px rgba(255,43,99,0.2) !important;
+  }
+/* =========================
+   AI DOCUMENTATION LIGHT FIX
+========================= */
+
+body.light-theme .summary-card,
+body.light-theme .documentation-card {
+
+  background: white !important;
+
+  border: 1px solid rgba(0,0,0,0.08) !important;
+
+  color: #111827 !important;
+}
+
+body.light-theme .summary-card h2,
+body.light-theme .documentation-card h1,
+body.light-theme .documentation-card h2,
+body.light-theme .documentation-card h3 {
+
+  color: #111827 !important;
+}
+
+body.light-theme .summary-card p,
+body.light-theme .documentation-card p,
+body.light-theme .documentation-card li,
+body.light-theme .documentation-card pre {
+
+  color: #374151 !important;
+}
+
+body.light-theme .docs-header h1 {
+
+  color: #111827 !important;
+}
+
+body.light-theme .docs-header p {
+
+  color: #4b5563 !important;
+}
+
+body.light-theme .docs-actions button {
+
+  background: white !important;
+
+  color: #111827 !important;
+
+  border: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+body.light-theme .docs-actions button:hover {
+
+  border-color: #ff2d55 !important;
+
+  color: #111827 !important;
+}
+/* =========================================
+   GLOBAL LIGHT THEME FIX
+========================================= */
+
+body.light-theme {
+    background: #f4f7fb !important;
+  
+    color: #111827 !important;
+  }
+  
+  /* Main app content */
+  
+  body.light-theme .content-layout,
+  body.light-theme .page-container,
+  body.light-theme router-outlet + * {
+    background: #f4f7fb !important;
+  }
+  
+  /* AI Documentation page background */
+  
+  body.light-theme .docs-page {
+    background: #f4f7fb !important;
+  }
+  
+  /* White cards */
+  
+  body.light-theme .summary-card,
+  body.light-theme .documentation-card {
+    background: #ffffff !important;
+  
+    border: 1px solid rgba(0,0,0,0.06) !important;
+  
+    box-shadow:
+      0 6px 24px rgba(0,0,0,0.05);
+  }
+  
+  /* Fix dark text */
+  
+  body.light-theme .documentation-card,
+  body.light-theme .summary-card,
+  body.light-theme .documentation-card *,
+  body.light-theme .summary-card * {
+    color: #111827 !important;
+  }
+  
+  /* Sidebar remains dark */
+  
+  body.light-theme .docs-sidebar {
+    background: #18213d !important;
+  }
+/* =========================================
+   ULTIMATE AI DOCS LIGHT MODE FIX
+   (PLACE AT VERY BOTTOM OF styles.css)
+========================================= */
+
+body.light-theme .docs-page {
+    background: #f4f7fb !important;
+  }
+  
+  /* LEFT DOC SIDEBAR */
+  
+  body.light-theme .docs-sidebar {
+    background: #18213d !important;
+  
+    border: 1px solid rgba(0,0,0,0.08) !important;
+  
+    box-shadow:
+      0 6px 24px rgba(0,0,0,0.06) !important;
+  }
+  
+  /* RIGHT CONTENT AREA */
+  
+  body.light-theme .docs-content {
+    background: transparent !important;
+  }
+  
+  /* HEADER */
+  
+  body.light-theme .docs-header h1 {
+    color: #111827 !important;
+  }
+  
+  body.light-theme .docs-header p {
+    color: #4b5563 !important;
+  }
+  
+  /* WHITE CONTENT CARDS */
+  
+  body.light-theme .summary-card,
+  body.light-theme .documentation-card {
+    background: #ffffff !important;
+  
+    border: 1px solid #e2e8f0 !important;
+  
+    box-shadow:
+      0 6px 24px rgba(0,0,0,0.05) !important;
+  }
+  
+  /* FORCE ALL TEXT INSIDE CARDS */
+  
+  body.light-theme .summary-card *,
+  body.light-theme .documentation-card * {
+    color: #111827 !important;
+  }
+  
+  /* ACTION BUTTONS */
+  
+  body.light-theme .docs-actions button {
+    background: white !important;
+  
+    color: #111827 !important;
+  
+    border: 1px solid #d1d5db !important;
+  
+    font-weight: 600 !important;
+  }
+  
+  body.light-theme .docs-actions button:hover {
+    border-color: #ff2b63 !important;
+  
+    color: #ff2b63 !important;
+  }
+  
+  /* DOC TABS */
+  
+  body.light-theme .doc-tab {
+    color: #cbd5e1 !important;
+  }
+  
+  body.light-theme .doc-tab.active {
+    color: white !important;
+  }
+

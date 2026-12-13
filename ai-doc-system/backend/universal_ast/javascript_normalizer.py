@@ -6,17 +6,13 @@ from backend.universal_ast.universal_node import (
 class JavaScriptNormalizer:
 
     def __init__(self):
-        from tree_sitter import Parser
-        from tree_sitter_languages import get_language
+        # Uses the per-language tree-sitter wheels (tree-sitter >= 0.22 API),
+        # the same approach as backend/ast_engine/languages/registry.py.
+        from tree_sitter import Language, Parser
+        import tree_sitter_javascript
 
-        self.parser = Parser()
-
-        javascript_language = get_language(
-            "javascript"
-        )
-
-        self.parser.set_language(
-            javascript_language
+        self.parser = Parser(
+            Language(tree_sitter_javascript.language())
         )
 
     # ==========================================

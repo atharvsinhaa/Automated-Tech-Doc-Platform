@@ -120,12 +120,18 @@ class ASTInlineCommentor:
         for lineno, comment in sorted(inserts):
             comment_lines = comment.split("\n")
             insert_pos = lineno + offset
+            # Indent the comment to match the line it documents
+            # (e.g. a method inside a class).
+            target = original_lines[lineno] if 0 <= lineno < len(original_lines) else ""
+            indent = target[:len(target) - len(target.lstrip())]
             for i, cl in enumerate(comment_lines):
-                lines.insert(insert_pos + i, cl)
+                lines.insert(insert_pos + i, indent + cl.lstrip() if cl.strip() else cl)
                 injected_line_indices.add(insert_pos + i)
             offset += len(comment_lines)
 
         final_code = "\n".join(lines)
+        if source_code.endswith("\n"):
+            final_code += "\n"
 
         # =========================
         # CREATE OUTPUT DIRECTORY

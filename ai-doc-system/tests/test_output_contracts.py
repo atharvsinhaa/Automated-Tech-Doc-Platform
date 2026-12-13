@@ -35,15 +35,16 @@ def make_minimal_model(**kwargs) -> LLDModel:
     return LLDModel(**defaults)
 
 
-def test_executive_summary_non_empty():
+def test_lld_opening_summary_non_empty():
+    """The LLD opens with a System Snapshot section (the HLD carries the Executive Summary)."""
     model = make_minimal_model()
     gen = LLDGenerator()
     md = gen.generate(model, repo_path="")
-    assert "## Executive Summary" in md
-    summary_start = md.index("## Executive Summary") + len("## Executive Summary")
-    next_section = md.find("##", summary_start)
+    assert "## System Snapshot" in md
+    summary_start = md.index("## System Snapshot") + len("## System Snapshot")
+    next_section = md.find("\n## ", summary_start)
     summary_text = md[summary_start:next_section]
-    assert len(summary_text.strip()) > 50, "Executive summary is empty"
+    assert len(summary_text.strip()) > 50, "System Snapshot section is empty"
 
 
 def test_class_diagram_no_unclosed_parenthesis():

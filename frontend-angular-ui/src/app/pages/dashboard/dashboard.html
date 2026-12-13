@@ -1,0 +1,140 @@
+<div class="page-container">
+
+  <div class="repositories-page">
+
+    <div class="repositories-hero">
+
+      <h1>Repository Workspace</h1>
+
+      <p>
+        Upload repositories, paste source code, or connect GitHub repositories
+        for AI-powered documentation generation.
+      </p>
+
+    </div>
+
+    <div class="upload-grid">
+
+      <!-- Folder Path -->
+
+      <div class="upload-card" [class.disabled-card]="!!activeInput && activeInput !== 'folder'">
+
+        <h3>Upload Repository</h3>
+
+        <input id="folder-path-input" type="file" webkitdirectory directory
+          [disabled]="!!activeInput && activeInput !== 'folder'" (change)="onFolderSelected($event)">
+
+      </div>
+
+      <!-- Github -->
+
+      <div class="upload-card" [class.disabled-card]="!!activeInput && activeInput !== 'github'">
+
+        <h3>GitHub Repository</h3>
+
+        <input id="github-url-input" type="text" placeholder="https://github.com/company/project"
+          [(ngModel)]="repositoryUrl" [disabled]="!!activeInput && activeInput !== 'github'"
+          (input)="selectGithubInput()">
+
+      </div>
+
+      <!-- Paste Code -->
+
+      <div class="upload-card paste-card" [class.disabled-card]="!!activeInput && activeInput !== 'code'"
+        (click)="openCodeModal()">
+
+        <div class="paste-card-center">
+
+          <span class="paste-icon">📄</span>
+
+          <h3>Paste Your Code</h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LLM toggle removed per user request (always true) -->
+
+    <!-- Error Banner -->
+
+    <div class="error-banner" *ngIf="errorMessage" id="error-banner">
+      <span class="error-icon">⚠</span>
+      <span>{{ errorMessage }}</span>
+      <button class="error-dismiss" (click)="errorMessage = ''">✕</button>
+    </div>
+
+    <!-- Generate -->
+
+    <button id="generate-btn" class="generate-btn" (click)="generateDocumentation()" [disabled]="isGenerating">
+      {{ isGenerating ? currentStep : 'Generate Documentation' }}
+    </button>
+
+    <!-- Progress label (visible while generating) -->
+
+    <div class="progress-label" *ngIf="isGenerating" id="progress-label">
+      <span class="spinner"></span>
+      <span>{{ currentStep }}</span>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="generated-section" *ngIf="generatedDocuments.length > 0">
+
+      <h2>Generated Documentation</h2>
+
+      <div class="documents-grid">
+
+        <div class="document-card" *ngFor="let doc of generatedDocuments">
+
+          <h3>{{ doc.title }}</h3>
+
+          <p>{{ doc.description }}</p>
+
+          <button class="download-btn" (click)="downloadDocument(doc)">
+            Download
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MODAL -->
+
+    <div class="code-modal-overlay" *ngIf="showCodeModal">
+
+      <div class="code-modal">
+
+        <div class="modal-header">
+
+          <h2>Paste Source Code</h2>
+
+          <button class="close-btn" (click)="closeCodeModal()">
+            ✕
+          </button>
+
+        </div>
+
+        <input type="text" class="filename-input" placeholder="Filename (e.g. main.py)" [(ngModel)]="codeFilename">
+
+        <textarea [(ngModel)]="sourceCode" placeholder="Paste your source code here..."></textarea>
+
+        <div class="modal-actions">
+
+          <button class="cancel-btn" (click)="closeCodeModal()">
+            Cancel
+          </button>
+
+          <button class="save-btn" (click)="closeCodeModal()">
+            Save Code
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

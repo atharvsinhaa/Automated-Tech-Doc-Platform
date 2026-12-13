@@ -1,4 +1,9 @@
-version: '3.8'
+# Full stack: Angular UI (nginx) + FastAPI backend + Ollama (local LLM) + MongoDB (audit log)
+#
+#   docker compose up --build
+#   UI:  http://localhost:4200     API: http://localhost:8000/docs
+#
+# The first start also downloads the LLM (OLLAMA_MODEL, default llama3, ~4.7 GB).
 
 services:
   backend:
@@ -6,14 +11,20 @@ services:
     ports:
       - "8000:8000"
     env_file:
-      - ./ai-doc-system/.env
+      - path: ./ai-doc-system/.env
+        required: false          # optional overrides; defaults below work out of the box
     environment:
-      # Override the host when running in Compose to point to the ollama service
-      - OLLAMA_HOST=http://ollama:11434
-      - MONGO_URI=mongodb://mongo:27017
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3}
+      MONGO_URI: mongodb://mongo:27017
+      OUTPUT_DIR: /app/outputs
+      CORS_ORIGINS: http://localhost:4200
+    volumes:
+      - doc_outputs:/app/outputs
     depends_on:
       - ollama
       - mongo
+    restart: unless-stopped
 
   frontend:
     build: ./frontend-angular-ui
@@ -21,6 +32,7 @@ services:
       - "4200:80"
     depends_on:
       - backend
+    restart: unless-stopped
 
   ollama:
     image: ollama/ollama
@@ -28,7 +40,23 @@ services:
       - ollama_data:/root/.ollama
     ports:
       - "11434:11434"
-    restart: always
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # One-shot helper that downloads the model into the ollama volume, then exits.
+  ollama-pull:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-llama3}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
 
   mongo:
     image: mongo:7
@@ -36,8 +64,9 @@ services:
       - mongo_data:/data/db
     ports:
       - "27017:27017"
-    restart: always
+    restart: unless-stopped
 
 volumes:
   ollama_data:
   mongo_data:
+  doc_outputs:

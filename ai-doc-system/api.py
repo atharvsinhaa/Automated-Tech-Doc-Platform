@@ -24,6 +24,7 @@ from typing import Optional
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
+from pymongo.errors import PyMongoError
 from fastapi import FastAPI, HTTPException, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -480,7 +481,11 @@ def _format_duration(seconds) -> str:
 @app.get("/api/audit/logs")
 async def get_audit_logs(limit: int = 50):
     from db import job_logs
-    logs = list(job_logs.find().sort("created_at", -1).limit(limit))
+    try:
+        logs = list(job_logs.find().sort("created_at", -1).limit(limit))
+    except PyMongoError:
+        # MongoDB is optional — without it the audit log is simply empty.
+        return {"activityLogs": [], "complianceLogs": [], "database_available": False}
     
     activity_logs = []
     compliance_logs = []
@@ -549,19 +554,25 @@ async def get_audit_logs(limit: int = 50):
 @app.get("/api/audit/metrics")
 async def get_audit_metrics():
     from db import job_logs
-    total = job_logs.count_documents({})
-    done = job_logs.count_documents({"status": "done"})
-    failed = job_logs.count_documents({"status": "failed"})
-    
-    pipeline_src = [{"$group": {"_id": "$source_type", "count": {"$sum": 1}}}]
-    by_source_type = {doc["_id"]: doc["count"] for doc in job_logs.aggregate(pipeline_src)}
-    
-    # Average duration for completed jobs
-    pipeline_dur = [
-        {"$match": {"duration_seconds": {"$exists": True, "$ne": None}}},
-        {"$group": {"_id": None, "avg": {"$avg": "$duration_seconds"}}},
-    ]
-    avg_result = list(job_logs.aggregate(pipeline_dur))
+    try:
+        total = job_logs.count_documents({})
+        done = job_logs.count_documents({"status": "done"})
+        failed = job_logs.count_documents({"status": "failed"})
+
+        pipeline_src = [{"$group": {"_id": "$source_type", "count": {"$sum": 1}}}]
+        by_source_type = {doc["_id"]: doc["count"] for doc in job_logs.aggregate(pipeline_src)}
+
+        # Average duration for completed jobs
+        pipeline_dur = [
+            {"$match": {"duration_seconds": {"$exists": True, "$ne": None}}},
+            {"$group": {"_id": None, "avg": {"$avg": "$duration_seconds"}}},
+        ]
+        avg_result = list(job_logs.aggregate(pipeline_dur))
+    except PyMongoError:
+        return {
+            "total": 0, "done": 0, "failed": 0, "by_source_type": {},
+            "avg_duration_seconds": None, "database_available": False,
+        }
     avg_duration = round(avg_result[0]["avg"], 1) if avg_result else None
     
     return {

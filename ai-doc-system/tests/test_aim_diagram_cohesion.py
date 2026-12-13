@@ -36,7 +36,8 @@ def test_aim_diagram_cohesion():
             )
         ],
         interaction_summary="",
-        architecture_style="Microservices"
+        architecture_style="Microservices",
+        architecture_rationale="Independent services per business domain"
     )
     
     aim = ArchitectureIntelligenceModel(

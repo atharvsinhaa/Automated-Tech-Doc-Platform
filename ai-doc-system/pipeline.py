@@ -68,6 +68,18 @@ def main():
     verbose = not args.quiet
     llm_model = args.llm
 
+    # If an LLM was requested but Ollama is not reachable, fall back to deterministic
+    # (AST-only) mode up front instead of retrying every LLM call.
+    if llm_model:
+        ollama_host = os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+        try:
+            import requests
+            requests.get(f"{ollama_host}/api/tags", timeout=3).raise_for_status()
+        except Exception:
+            print(f"[llm] WARNING: Ollama is not reachable at {ollama_host} — "
+                  f"continuing in deterministic mode without '{llm_model}'.", file=sys.stderr)
+            llm_model = ""
+
     t_start = time.time()
 
     if verbose:

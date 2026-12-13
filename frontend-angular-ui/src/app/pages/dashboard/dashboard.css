@@ -1,0 +1,856 @@
+/* =========================
+   REPOSITORIES PAGE
+========================= */
+
+.repositories-page {
+  width: 100%;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.repositories-hero {
+  margin-bottom: 30px;
+}
+
+.repositories-hero h1 {
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.repositories-hero p {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* =========================
+   UPLOAD GRID
+========================= */
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.upload-card,
+.code-editor-card,
+.pipeline-card,
+.document-card {
+  padding: 24px;
+
+  border-radius: 22px;
+
+  background: rgba(15, 23, 42, 0.9);
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  transition: all 0.3s ease;
+}
+
+:host-context(body.light-theme) .upload-card,
+:host-context(body.light-theme) .code-editor-card,
+:host-context(body.light-theme) .pipeline-card,
+:host-context(body.light-theme) .document-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+/* =========================
+   HOVER EFFECT
+========================= */
+
+.upload-card:hover,
+.code-editor-card:hover,
+.pipeline-card:hover,
+.document-card:hover {
+  border-color: #ff2b63;
+
+  box-shadow:
+    0 0 10px rgba(255,43,99,0.5),
+    0 0 24px rgba(255,43,99,0.2);
+
+  transform: translateY(-4px);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+textarea,
+select {
+  width: 100%;
+
+  padding: 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  background: rgba(2,6,23,0.8);
+
+  color: white;
+
+  margin-top: 16px;
+}
+
+:host-context(body.light-theme) input,
+:host-context(body.light-theme) textarea,
+:host-context(body.light-theme) select {
+  background: white;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+textarea {
+  min-height: 260px;
+  resize: vertical;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.generate-btn {
+
+  margin-top: 30px;
+
+  margin-bottom: 20px;
+
+  padding: 14px 28px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #ff1e56,
+    #ff5f6d
+  );
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.generate-btn:hover {
+
+  background: linear-gradient(
+    135deg,
+    #ff1e56,
+    #ff5f6d
+  );
+
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 18px rgba(255,43,99,0.4);
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =========================================
+   GENERATED DOCUMENTS
+========================================= */
+
+.generated-section {
+  margin-top: 40px;
+}
+
+.generated-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.document-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.document-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff4d79;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.document-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.document-card p {
+  color: #64748b;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.download-btn {
+  background: #ff4d79;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.download-btn:hover {
+  background: #ff2f65;
+}
+
+/* DARK MODE */
+
+:host-context(body.dark-theme) .document-card {
+  background: rgba(15,23,42,0.95);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+:host-context(body.dark-theme) .document-card h3 {
+  color: white;
+}
+
+:host-context(body.dark-theme) .document-card p {
+  color: #94a3b8;
+}
+
+/* =========================================
+   PASTE CARD
+========================================= */
+
+.paste-card {
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 174px;
+
+  transition: all 0.3s ease;
+}
+
+.paste-card:hover {
+
+  transform: translateY(-4px);
+
+  border-color: #ff2b63;
+
+  box-shadow:
+    0 0 10px rgba(255,43,99,0.5),
+    0 0 24px rgba(255,43,99,0.2);
+}
+
+.paste-card-center {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  text-align: center;
+}
+
+.paste-icon {
+
+  font-size: 42px;
+
+  line-height: 1;
+}
+
+.paste-card h3 {
+
+  margin: 0;
+
+  font-size: 24px;
+
+  font-weight: 700;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.code-modal-overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  z-index: 999;
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.code-modal {
+
+  width: 850px;
+
+  max-width: 92%;
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  background: white;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.modal-header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.modal-header h2 {
+
+  margin: 0;
+
+  font-size: 28px;
+
+  font-weight: 700;
+}
+
+.close-btn {
+
+  border: none;
+
+  background: transparent;
+
+  font-size: 24px;
+
+  cursor: pointer;
+
+  color: #64748b;
+
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+
+  color: #ff2b63;
+}
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
+.code-modal textarea {
+
+  width: 100%;
+
+  height: 360px;
+
+  resize: none;
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  border: 1px solid #dbe2ea;
+
+  outline: none;
+
+  background: #f8fafc;
+
+  color: #111827;
+}
+
+.code-modal textarea:focus {
+
+  border-color: #ff2b63;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.modal-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 14px;
+
+  margin-top: 24px;
+}
+
+.cancel-btn,
+.save-btn {
+
+  border: none;
+
+  padding: 13px 24px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.cancel-btn {
+
+  background: #e2e8f0;
+
+  color: #111827;
+}
+
+.cancel-btn:hover {
+
+  background: #cbd5e1;
+}
+
+.save-btn {
+
+  background: linear-gradient(
+    135deg,
+    #ff1e56,
+    #ff5f6d
+  );
+
+  color: white;
+}
+
+.save-btn:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 14px rgba(255,43,99,0.4);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+:host-context(body.dark-theme) .code-modal {
+
+  background: #111827;
+
+  color: white;
+}
+
+:host-context(body.dark-theme) .modal-header h2 {
+
+  color: white;
+}
+
+:host-context(body.dark-theme) .close-btn {
+
+  color: #cbd5e1;
+}
+
+:host-context(body.dark-theme) .code-modal textarea {
+
+  background: #1f2937;
+
+  color: white;
+
+  border: 1px solid #374151;
+}
+
+:host-context(body.dark-theme) .cancel-btn {
+
+  background: #374151;
+
+  color: white;
+}
+
+:host-context(body.dark-theme) .cancel-btn:hover {
+
+  background: #4b5563;
+}
+
+/* =========================================
+   DISABLED INPUT CARDS
+========================================= */
+
+.disabled-card {
+
+  opacity: 0.45;
+
+  pointer-events: none;
+
+  filter: grayscale(0.3);
+
+  transition: all 0.3s ease;
+}
+
+
+.documents-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+
+  margin-top: 25px;
+
+}
+
+.document-card {
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+}
+
+.document-card h3 {
+
+  margin-bottom: 10px;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+}
+
+.document-card p {
+
+  color: #64748b;
+
+  margin-bottom: 20px;
+
+}
+
+.download-btn {
+
+  background: #ff4d79;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 10px 20px;
+
+  cursor: pointer;
+
+}
+
+.download-btn:hover {
+
+  background: #ff2f65;
+
+}
+.documents-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+
+  margin-top: 30px;
+
+}
+
+.document-card {
+
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+}
+
+.document-card h3 {
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  margin-bottom: 10px;
+
+}
+
+.document-card p {
+
+  color: #64748b;
+
+  margin-bottom: 20px;
+
+}
+
+.download-btn {
+
+  background: #ff4d79;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 18px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+}
+
+.download-btn:hover {
+
+  background: #ff2f65;
+
+}
+
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.document-card {
+  background: white !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.document-card h3 {
+  color: #111827 !important;
+}
+
+.document-card p {
+  color: #64748b !important;
+}
+
+.download-btn {
+  background: #ff4d79;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+/* =========================================
+   ERROR BANNER
+========================================= */
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding: 14px 20px;
+
+  border-radius: 14px;
+
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:host-context(body.light-theme) .error-banner {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.error-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.error-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.error-dismiss:hover {
+  opacity: 1;
+}
+
+/* =========================================
+   PROGRESS LABEL
+========================================= */
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 14px;
+  padding: 10px 0;
+
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+:host-context(body.light-theme) .progress-label {
+  color: #64748b;
+}
+
+/* ── Spinner (pure CSS) ─────────────── */
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 43, 99, 0.25);
+  border-top-color: #ff2b63;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   LLM TOGGLE
+========================================= */
+
+.llm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 18px;
+
+  font-size: 14px;
+  color: #94a3b8;
+  cursor: pointer;
+  user-select: none;
+}
+
+:host-context(body.light-theme) .llm-toggle {
+  color: #475569;
+}
+
+.llm-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ff2b63;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* =========================================
+   FILENAME INPUT (inside code modal)
+========================================= */
+
+.filename-input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+
+  border-radius: 12px;
+  border: 1px solid #dbe2ea;
+
+  font-size: 14px;
+  background: #f8fafc;
+  color: #111827;
+}
+
+:host-context(body.dark-theme) .filename-input {
+  background: #1f2937;
+  color: white;
+  border-color: #374151;
+}
+
+.filename-input:focus {
+  border-color: #ff2b63;
+  outline: none;
+}

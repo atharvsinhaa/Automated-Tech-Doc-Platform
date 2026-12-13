@@ -1,290 +1,201 @@
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
-
-![Angular](https://img.shields.io/badge/Angular-Frontend-red)
-
-![Neo4j](https://img.shields.io/badge/Neo4j-GraphDB-blue)
-
+![Angular](https://img.shields.io/badge/Angular-21-red)
+![tree-sitter](https://img.shields.io/badge/tree--sitter-AST-yellow)
 ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-orange)
-
-![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
-
+![Docker](https://img.shields.io/badge/Docker-Compose-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-green)
 
+# Automated Technical Documentation Platform
 
-# 🚀 Enterprise AI Documentation Platform
+> Point it at a code repository and get back a **High Level Design (HLD)**, a **Low Level Design (LLD)**, **architecture diagrams** and **commented source code**, generated from static analysis and an optional local LLM.
 
-> AI-powered repository analysis platform that automatically generates Enterprise-Level High Level Design (HLD), Low Level Design (LLD), Architecture Diagrams, Code Documentation, and Knowledge Graphs from any source code repository.
-
----
-
-## 📌 Overview
-
-Modern enterprise repositories often lack accurate documentation, making onboarding, maintenance, and architecture understanding extremely difficult.
-
-This platform automates the entire documentation workflow using AI, static code analysis, knowledge graphs, and local LLM inference.
-
-Instead of spending days manually understanding a codebase, developers can generate complete technical documentation within minutes.
+Built during my SDE internship at Bharti Airtel (Networks Core). Enterprise repositories often lack up-to-date design documentation, which makes onboarding and maintenance slow. This platform automates that documentation workflow.
 
 ---
 
-## ✨ Features
+## Features
 
-### 📂 Repository Analysis
-
-- Upload local repositories
-- Import GitHub repositories
-- Paste source code directly
-- Automatic language detection
-
----
-
-### 🧠 AI Documentation Generation
-
-- High Level Design (HLD)
-- Low Level Design (LLD)
-- Inline Code Documentation
-- Architecture Summary
-- Repository Profile
+- **Three input modes:** upload a zipped folder, import a public GitHub repository, or paste source code.
+- **Multi-language static analysis** with tree-sitter: Python, Java, JavaScript, TypeScript, Go, Rust, C and C++, plus SQL extraction.
+- **Repository intelligence:** framework, entry-point, HTTP endpoint, database-schema and architecture-pattern detection.
+- **Knowledge graph** of modules, classes, functions, endpoints and data stores. It runs in memory, with Cypher export for Neo4j.
+- **Semantic IR:** a language-neutral intermediate representation that the document generators consume.
+- **Generated outputs:**
+  - HLD (`HLD.docx` / `HLD.md`): executive summary, architecture, services, data flow, deployment
+  - LLD (`LLD.docx` / `LLD.md`): module map, class and interface inventory, API endpoints, ERD, sequence flows
+  - Mermaid diagrams (`.mmd`, rendered to SVG/PNG when Mermaid CLI is installed)
+  - Source code with inline documentation comments (downloadable as a zip)
+- **Optional local LLM (Ollama)** writes the narrative sections. Without it, the pipeline runs in deterministic mode, so no source code ever leaves the machine.
+- **Angular dashboard** with dark/light theme and job progress, plus an audit-log page backed by MongoDB (optional).
 
 ---
 
-### 🏗 Architecture Intelligence
+## Architecture
 
-- Component Detection
-- Dependency Mapping
-- Service Relationships
-- Module Hierarchy
-- Data Flow Analysis
-
----
-
-### 📊 Business Intelligence Dashboard
-
-- Repository Insights
-- Complexity Metrics
-- Code Statistics
-- Technology Detection
-- Repository Health
-
----
-
-### 🕸 Knowledge Graph
-
-- Neo4j Integration
-- Entity Relationships
-- Graph-based Repository Search
-- GraphRAG Ready Architecture
-
----
-
-### 🔍 Semantic Search
-
-- AI-powered code search
-- Context-aware retrieval
-- Repository understanding
-- Natural language querying
-
----
-
-### 🎨 Enterprise UI
-
-- Angular Frontend
-- Responsive Design
-- Dark & Light Theme
-- Interactive Dashboard
-- Modern Enterprise Layout
-
----
-
-## 🏛 System Architecture
+```mermaid
+flowchart LR
+    UI[Angular UI] -->|REST /api| API[FastAPI<br/>api.py]
+    API -->|background job| P[pipeline.py]
+    P --> RI[Repository Intelligence]
+    P --> AST[tree-sitter AST Engine]
+    AST --> DEP[Dependency Extractor]
+    DEP --> KG[Knowledge Graph]
+    KG --> IR[Semantic IR]
+    RI --> IR
+    IR --> HLD[HLD Generator]
+    IR --> LLD[LLD Generator]
+    IR --> DIA[Mermaid Diagram Generator]
+    AST --> CMT[Comment Engine]
+    LLM[(Ollama LLM<br/>optional)] -.-> HLD
+    LLM -.-> CMT
+    HLD & LLD & DIA --> DOCX[DOCX / Markdown export]
+    API --> DB[(MongoDB<br/>audit log, optional)]
+```
 
 ```
-                    ┌──────────────────────┐
-                    │   Angular Frontend   │
-                    └──────────┬───────────┘
-                               │
-                         REST API
-                               │
-                    ┌──────────▼───────────┐
-                    │     FastAPI API      │
-                    └──────────┬───────────┘
-                               │
-        ┌──────────────┬────────┼──────────────┐
-        │              │        │              │
- AST Parser      Knowledge Graph   AI Pipeline
-        │              │        │
-        ▼              ▼        ▼
- Repository IR      Neo4j     Ollama LLM
-        │              │        │
-        └──────────────┼────────┘
-                       ▼
-             Documentation Engine
-                       │
-                       ▼
-       HLD • LLD • Diagrams • Comments
+.
+├── ai-doc-system/              # Python backend
+│   ├── api.py                  # FastAPI app (job queue, downloads, audit endpoints)
+│   ├── pipeline.py             # End-to-end CLI pipeline
+│   ├── db.py                   # MongoDB client (audit log)
+│   ├── backend/
+│   │   ├── ast_engine/                 # tree-sitter parsing, language registry
+│   │   ├── universal_ast/              # language-neutral AST normalisers
+│   │   ├── dependency_extractor/       # imports, calls, inheritance
+│   │   ├── knowledge_graph/            # graph builder, Neo4j/Cypher export
+│   │   ├── repository_intelligence/    # frameworks, endpoints, DB schema, patterns
+│   │   ├── semantic_ir/ semantic_bridge/
+│   │   ├── architecture_intelligence/  # domain, capability & service modelling
+│   │   ├── object_model_extractor/     # LLD object model
+│   │   ├── document_generator/         # HLD & LLD writers
+│   │   ├── diagram_generator/          # Mermaid diagrams
+│   │   ├── comment_engine/             # inline code comments
+│   │   ├── llm_orchestrator/ context_builder/
+│   │   └── docx_service/               # Word export
+│   ├── tests/                  # pytest suite
+│   └── requirements.txt
+├── frontend-angular-ui/        # Angular 21 dashboard (served by nginx in Docker)
+└── docker-compose.yml
 ```
 
 ---
 
-## ⚙ Tech Stack
+## Quick start (Docker, recommended)
 
-### Frontend
-
-- Angular
-- TypeScript
-- HTML5
-- CSS3
-
-### Backend
-
-- FastAPI
-- Python
-- REST APIs
-
-### AI & Documentation
-
-- Ollama
-- AST Parsing
-- GraphRAG
-- Mermaid
-- Markdown Generation
-
-### Database
-
-- Neo4j
-
-### DevOps
-
-- Docker
-- Docker Compose
-- Nginx
-
----
-
-## 📁 Project Structure
-
-```
-Enterprise-AI-Documentation/
-
-│
-├── frontend-angular-ui/
-│     ├── src/
-│     ├── assets/
-│     └── ...
-│
-├── ai-doc-system/
-│     ├── backend/
-│     ├── pipeline/
-│     ├── generators/
-│     ├── parsers/
-│     ├── graph/
-│     └── ...
-│
-├── docker-compose.yml
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-### Clone Repository
+Requires Docker Desktop (Compose v2.24 or later).
 
 ```bash
-git clone https://github.com/yourusername/repository-name.git
-
-cd repository-name
-```
-
-### Docker
-
-```bash
+git clone https://github.com/atharvsinhaa/Automated-Technical-Documentation-Platform.git
+cd Automated-Technical-Documentation-Platform
 docker compose up --build
 ```
 
-### Backend
+| Service | URL |
+|---|---|
+| Web UI | http://localhost:4200 |
+| API + Swagger docs | http://localhost:8000/docs |
+
+The first start downloads the LLM (`llama3`, about 4.7 GB) through the `ollama-pull` helper container. To use a smaller model: `OLLAMA_MODEL=qwen2.5:3b docker compose up --build`.
+
+---
+
+## Run locally (without Docker)
+
+### Prerequisites
+
+| Tool | Version | Needed for |
+|---|---|---|
+| Python | 3.11 or newer | backend (required) |
+| Node.js | 20.19+ or 22.12+ | Angular UI (required) |
+| Git | any | GitHub import |
+| [Ollama](https://ollama.com) | latest | LLM narratives (optional) |
+| MongoDB | 6+ | audit-log page (optional) |
+| Mermaid CLI (`npm i -g @mermaid-js/mermaid-cli`) | latest | rendered diagram images (optional) |
+
+### 1. Backend
 
 ```bash
 cd ai-doc-system
-
+python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-uvicorn backend.main:app --reload
+cp .env.example .env                                     # adjust if needed
+uvicorn api:app --reload --port 8000
 ```
 
-### Frontend
+Optional: `ollama pull llama3` and keep `ollama serve` running. Without Ollama, jobs still finish in deterministic mode and show a warning.
+
+### 2. Frontend
 
 ```bash
 cd frontend-angular-ui
+npm ci
+npm start            # http://localhost:4200 (talks to http://localhost:8000)
+```
 
-npm install
+### 3. Command line (no UI)
 
-ng serve
+```bash
+cd ai-doc-system
+python pipeline.py /path/to/repo --output ./outputs/my-repo            # deterministic
+python pipeline.py /path/to/repo --output ./outputs/my-repo --llm llama3 # with Ollama
 ```
 
 ---
 
-## 📸 Platform Modules
+## Configuration
 
-- 🏠 Dashboard
-- 📄 AI Documentation
-- 📈 Business Intelligence
-- 🕸 Graph Intelligence
-- 🔍 Semantic Search
-- 📜 Audit Logs
-- ⚙ Settings
+Set in `ai-doc-system/.env` (see `.env.example`):
 
----
-
-## 🎯 Generated Outputs
-
-✔ High Level Design
-
-✔ Low Level Design
-
-✔ Mermaid Architecture Diagrams
-
-✔ Repository Summary
-
-✔ Component Analysis
-
-✔ Dependency Mapping
-
-✔ Inline Code Comments
-
-✔ Knowledge Graph
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8000` | API port |
+| `CORS_ORIGINS` | `http://localhost:4200` | Allowed UI origins (comma-separated) |
+| `OLLAMA_HOST` | `http://localhost:11434` | Ollama server |
+| `OLLAMA_MODEL` | `llama3` | Model used when the LLM is enabled |
+| `OUTPUT_DIR` | `./outputs` | Where generated documents are written |
+| `MONGO_URI` / `MONGO_DB_NAME` | `mongodb://localhost:27017` / `docai` | Audit-log database |
 
 ---
 
-## 💡 Future Enhancements
+## REST API
 
-- Multi Repository Analysis
-- Jira Integration
-- Confluence Export
-- PDF & DOCX Export
-- Architecture Version Comparison
-- CI/CD Integration
-- Multi-LLM Support
-- Enterprise Authentication
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/jobs` | Start a job: `{"source_type": "github" \| "code" \| "folder", "value": "...", "use_llm": false}` |
+| POST | `/api/jobs/upload-folder` | Start a job from an uploaded `.zip` |
+| GET | `/api/jobs/{job_id}` | Job status (`queued` → `running` → `done` / `failed`) |
+| GET | `/api/jobs/{job_id}/download/hld` · `/lld` | Download the HLD / LLD document |
+| GET | `/api/jobs/{job_id}/download/commented-code` | Download the commented code (zip) |
+| GET | `/api/audit/logs` · `/api/audit/metrics` | Audit trail and job statistics |
+| GET | `/health` | Liveness probe |
 
----
-
-## 📜 License
-
-Licensed under the Apache License 2.0.
-
----
-
-## 👨‍💻 Author
-
-**Atharv Sinha**
-
-Computer Science (AI & ML)
-
-Enterprise AI | Backend Engineering | Generative AI | Full Stack Development
+```bash
+curl -X POST localhost:8000/api/jobs -H 'Content-Type: application/json' \
+  -d '{"source_type":"github","value":"https://github.com/pallets/flask"}'
+```
 
 ---
 
-⭐ If you found this project interesting, consider giving it a Star!
+## Tests
+
+```bash
+cd ai-doc-system && pytest              # backend test suite (tests/)
+cd frontend-angular-ui && npx ng test --watch=false
+```
+
+GitHub Actions runs both suites, plus a production build of the UI and an end-to-end pipeline smoke test, on every push. The `test_*.py` files directly inside `ai-doc-system/` are exploratory development scripts and are not part of the automated suite.
+
+---
+
+## Roadmap
+
+Multi-repository analysis · Confluence/Jira export · architecture version diffing · CI/CD integration · multi-LLM support · authentication.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+## Author
+
+**Atharv Sinha**, B.Tech Computer Science (AI & ML), VIT Bhopal University
