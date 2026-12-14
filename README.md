@@ -86,8 +86,8 @@ flowchart LR
 Requires Docker Desktop (Compose v2.24 or later).
 
 ```bash
-git clone https://github.com/atharvsinhaa/Automated-Technical-Documentation-Platform.git
-cd Automated-Technical-Documentation-Platform
+git clone https://github.com/atharvsinhaa/Automated-Tech-Doc-Platform.git
+cd Automated-Tech-Doc-Platform
 docker compose up --build
 ```
 
@@ -191,6 +191,10 @@ GitHub Actions runs both suites, plus a production build of the UI and an end-to
 ## Roadmap
 
 Multi-repository analysis · Confluence/Jira export · architecture version diffing · CI/CD integration · multi-LLM support · authentication.
+
+## Contributing
+
+This repository is used for our university capstone project. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the branch / Pull Request workflow.
 
 ## License
 
